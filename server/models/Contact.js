@@ -1,0 +1,9 @@
+import mongoose from 'mongoose';
+const contactSchema = new mongoose.Schema({
+  name: { type: String, required: true, trim: true, maxlength: 120 },
+  email: { type: String, required: true, lowercase: true, trim: true },
+  phone: { type: String, trim: true, maxlength: 40 },
+  subject: { type: String, trim: true, maxlength: 180 },
+  message: { type: String, required: true, maxlength: 5000 }
+}, { timestamps: true });
+export default mongoose.model('Contact', contactSchema);
